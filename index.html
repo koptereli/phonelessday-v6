@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhoneLess Day | יום ללא טלפון</title>
+<meta name="description" content="יום אחד בשבוע ללא טלפון. לא נגד טכנולוגיה. בעד בני אדם.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:           #FAFAF7;
+  --bg-alt:       #F3F0EC;
+  --bg-warm:      #FDF8F2;
+  --bg-dark:      #1C1430;
+  --bg-deeper:    #120E24;
+  --accent:       #7C5CBF;
+  --accent-mid:   #9B7DD4;
+  --accent-light: #C4B5E8;
+  --accent-pale:  #EDE8F8;
+  --coral:        #F07B6A;
+  --coral-light:  #FDDDD9;
+  --peach:        #F5A97A;
+  --peach-light:  #FDEEDE;
+  --sky:          #6BAED6;
+  --sky-light:    #DDF0F9;
+  --sun:          #F5C842;
+  --sun-light:    #FEF6D5;
+  --text:         #1A1520;
+  --text-soft:    #4A4358;
+  --muted:        #7A7080;
+  --card:         #FFFFFF;
+  --card-warm:    #FBF8F4;
+  --card-border:  #E4DFF5;
+  --white:        #ffffff;
+  --rule:         rgba(124,92,191,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  direction: rtl;
+  font-size: 16px;
+}
+
+html[lang="en"] body {
+  font-family: 'Inter', sans-serif;
+  direction: ltr;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 2px; }
+
+/* ─────────────────────────────
+   NAV
+───────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 52px;
+  background: rgba(250,250,247,0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(124,92,191,0.08);
+}
+
+.logo {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: var(--text);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* Nav identity subtitle */
+.nav-identity {
+  font-size: 0.62rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.nav-right { display: flex; align-items: center; gap: 32px; }
+nav ul { display: flex; gap: 32px; list-style: none; }
+nav ul a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+  text-transform: uppercase;
+}
+nav ul a:hover { color: var(--accent); }
+
+.nav-cta {
+  background: var(--accent) !important;
+  color: #fff !important;
+  padding: 8px 22px !important;
+  border-radius: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-cta:hover { background: var(--coral) !important; transform: translateY(-1px) !important; }
+
+.lang-toggle {
+  background: transparent;
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+  font-family: inherit;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─────────────────────────────
+   HERO — WARM + HUMAN
+───────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 160px 52px 120px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-warm);
+}
+
+/* Subtle blobs as background only */
+@keyframes floatA {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(-2%, 3%) scale(1.06); }
+  70%       { transform: translate(3%, -2%) scale(0.96); }
+}
+@keyframes floatB {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  35%       { transform: translate(3%, -4%) scale(1.1); }
+  65%       { transform: translate(-2%, 2%) scale(0.92); }
+}
+@keyframes floatC {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-3%, -3%) scale(1.05); }
+}
+
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  z-index: 0;
+  opacity: 0.55;
+}
+.hero-blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(245,169,122,0.22) 0%, transparent 70%);
+  top: -10%; right: -8%;
+  animation: floatA 22s ease-in-out infinite;
+}
+.hero-blob-2 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(245,200,66,0.18) 0%, transparent 70%);
+  bottom: -8%; left: -6%;
+  animation: floatB 26s ease-in-out infinite;
+}
+.hero-blob-3 {
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(124,92,191,0.14) 0%, transparent 70%);
+  top: 40%; left: 35%;
+  animation: floatC 30s ease-in-out infinite;
+}
+
+/* Hero illustration */
+.hero-illustration {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+  opacity: 0.32;
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 860px; }
+
+/* Bold identity headline under logo */
+.hero-identity {
+  font-size: clamp(0.72rem, 1.2vw, 0.82rem);
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--peach);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: block;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 40px;
+  padding: 8px 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 20px rgba(124,92,191,0.1);
+}
+.hero-pill-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--peach);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.7; }
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6vw, 5.8rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 0;
+}
+
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--peach) 60%, var(--sun) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subline {
+  display: block;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-top: 22px;
+  line-height: 1.4;
+}
+
+.hero-desc {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  color: var(--text-soft);
+  max-width: 540px;
+  margin: 20px auto 0;
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  margin-top: 44px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 16px 44px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  display: inline-block;
+  box-shadow: 0 8px 28px rgba(124,92,191,0.3);
+}
+.btn-primary:hover { background: var(--peach); transform: translateY(-3px); box-shadow: 0 14px 36px rgba(245,169,122,0.4); }
+
+.btn-ghost {
+  background: white;
+  color: var(--text-soft);
+  padding: 16px 40px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1.5px solid var(--card-border);
+  transition: all 0.25s;
+  display: inline-block;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(124,92,191,0.1); }
+
+.hero-social-proof {
+  margin-top: 72px;
+  display: flex;
+  gap: 48px;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.proof-item {
+  text-align: center;
+}
+.proof-num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent);
+  display: block;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.proof-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  display: block;
+  line-height: 1.5;
+}
+
+.proof-divider {
+  width: 1px;
+  height: 40px;
+  background: var(--card-border);
+  align-self: center;
+}
+
+/* ─────────────────────────────
+   WHAT IS  — light warm bg
+───────────────────────────── */
+.what-is { background: var(--bg); padding: 120px 52px; }
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 22px;
+  letter-spacing: -0.02em;
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 520px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+.what-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.what-text p.body-copy {
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 20px;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+/* Pro-human positive intro */
+.what-positive {
+  background: linear-gradient(135deg, rgba(245,169,122,0.12) 0%, rgba(245,200,66,0.1) 100%);
+  border-radius: 14px;
+  padding: 22px 28px;
+  margin-bottom: 22px;
+  border-right: 3px solid var(--peach);
+}
+html[lang="en"] .what-positive { border-right: none; border-left: 3px solid var(--peach); }
+.what-positive p {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.invite-block {
+  background: linear-gradient(135deg, var(--accent-pale) 0%, var(--coral-light) 100%);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin: 32px 0;
+}
+.invite-block p {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.what-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.tile {
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 28px 22px;
+  text-align: center;
+  transition: all 0.3s;
+}
+.tile:hover { border-color: var(--accent-light); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(124,92,191,0.1); }
+.tile-icon { margin-bottom: 12px; display: flex; align-items: center; justify-content: center; }
+.tile h4 { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.tile p { font-size: 0.78rem; color: var(--muted); line-height: 1.65; }
+
+.tile.tile-wide {
+  grid-column: span 2;
+  background: linear-gradient(135deg, var(--accent-pale) 0%, #fff 100%);
+  border-color: var(--accent-light);
+  text-align: right;
+}
+html[lang="en"] .tile.tile-wide { text-align: left; }
+.tile.tile-wide .tile-wide-inner { display: flex; align-items: center; gap: 20px; }
+.tile-wide-icon { flex-shrink: 0; display:flex; align-items:center; justify-content:center; }
+.tile.tile-wide h4 { font-size: 1rem; margin-bottom: 4px; }
+.tile.tile-wide p { font-size: 0.85rem; }
+
+/* ─────────────────────────────
+   PROMISE — warm peach/sun tones
+───────────────────────────── */
+.promise {
+  background: linear-gradient(180deg, var(--peach-light) 0%, var(--sun-light) 60%, var(--sky-light) 100%);
+  padding: 120px 52px;
+}
+
+.promise-header { text-align: center; margin-bottom: 48px; }
+
+/* Wellness bar */
+.wellness-bar {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin: 0 auto 56px;
+  max-width: 680px;
+  background: white;
+  border-radius: 20px;
+  border: 1.5px solid rgba(245,169,122,0.25);
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(245,169,122,0.12);
+}
+
+.wellness-item {
+  flex: 1;
+  padding: 22px 12px;
+  text-align: center;
+  border-left: 1px solid rgba(245,169,122,0.15);
+  transition: background 0.2s;
+}
+html[lang="en"] .wellness-item { border-left: none; border-right: 1px solid rgba(245,169,122,0.15); }
+.wellness-item:last-child { border-left: none; }
+html[lang="en"] .wellness-item:last-child { border-right: none; }
+.wellness-item:hover { background: var(--peach-light); }
+.wellness-icon { margin-bottom: 8px; display: flex; justify-content: center; }
+.wellness-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  display: block;
+}
+
+.promise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.promise-card {
+  background: white;
+  border: 1.5px solid rgba(245,169,122,0.2);
+  border-radius: 20px;
+  padding: 40px 32px;
+  transition: all 0.3s;
+  text-align: center;
+}
+.promise-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(245,169,122,0.18); border-color: var(--peach); }
+
+.promise-icon { display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.promise-card h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 10px; }
+.promise-card p { font-size: 0.86rem; color: var(--muted); font-weight: 400; line-height: 1.85; }
+
+/* ─────────────────────────────
+   COMMUNITY — coral/warm bg
+───────────────────────────── */
+.community {
+  background: linear-gradient(135deg, var(--coral-light) 0%, var(--peach-light) 100%);
+  padding: 120px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.community-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.community .eyebrow { color: var(--coral); }
+.community .section-title { color: var(--text); }
+
+.community-text p {
+  font-size: 1rem;
+  color: var(--text-soft);
+  line-height: 1.95;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+
+.community-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.community-badge {
+  background: white;
+  border-radius: 40px;
+  padding: 8px 18px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  border: 1.5px solid rgba(240,123,106,0.2);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.community-badge span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+.community-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.community-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  box-shadow: 0 4px 20px rgba(240,123,106,0.08);
+}
+.community-card-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  background: var(--coral-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.community-card h4 { font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 5px; }
+.community-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* ─────────────────────────────
+   HOW IT WORKS
+───────────────────────────── */
+.how { background: var(--bg); padding: 120px 52px; }
+
+.how-header { text-align: center; margin-bottom: 72px; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step {
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  padding: 40px 28px;
+  text-align: center;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.step:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(124,92,191,0.1); border-color: var(--accent-light); }
+
+.step:nth-child(1) { --step-color: var(--accent); --step-pale: var(--accent-pale); }
+.step:nth-child(2) { --step-color: var(--peach); --step-pale: var(--peach-light); }
+.step:nth-child(3) { --step-color: var(--coral); --step-pale: var(--coral-light); }
+.step:nth-child(4) { --step-color: var(--sun); --step-pale: var(--sun-light); }
+
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--step-color);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--step-pale);
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--step-color);
+  margin: 0 auto 18px;
+}
+
+.step h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 10px; color: var(--text); }
+.step p { font-size: 0.82rem; color: var(--muted); font-weight: 400; line-height: 1.85; }
+
+/* ─────────────────────────────
+   THE NUDGE — lighter touch
+───────────────────────────── */
+.nudge {
+  background: var(--bg-alt);
+  padding: 120px 52px;
+}
+
+.nudge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.nudge .eyebrow { color: var(--accent); }
+
+.nudge-headline {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.nudge-text p {
+  font-size: 1rem;
+  color: var(--text-soft);
+  line-height: 1.95;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+
+.nudge-text .nudge-note {
+  background: linear-gradient(135deg, var(--peach-light) 0%, var(--sun-light) 100%);
+  border-radius: 12px;
+  border: 1.5px solid rgba(245,169,122,0.3);
+  padding: 20px 24px;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 28px;
+}
+
+.nudge-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nudge-stat-card {
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.nudge-stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(124,92,191,0.08); }
+.nudge-stat-card::before {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent-light);
+}
+html[lang="en"] .nudge-stat-card::before { right: auto; left: 0; }
+
+.nudge-stat-card:nth-child(2)::before { background: var(--coral); }
+.nudge-stat-card:nth-child(3)::before { background: var(--peach); }
+.nudge-stat-card:nth-child(4)::before { background: var(--sun); }
+
+.nudge-stat-num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.nudge-stat-card:nth-child(2) .nudge-stat-num { color: var(--coral); }
+.nudge-stat-card:nth-child(3) .nudge-stat-num { color: var(--peach); }
+.nudge-stat-card:nth-child(4) .nudge-stat-num { color: var(--sun); }
+
+.nudge-stat-label {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.nudge-stat-source {
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* ─────────────────────────────
+   SCIENCE — dark but brighter
+───────────────────────────── */
+.science {
+  background: var(--bg-dark);
+  padding: 120px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.science::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(124,92,191,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(245,169,122,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.science .eyebrow { color: var(--accent-light); }
+.science .section-title { color: #fff; }
+.science .section-sub { color: rgba(255,255,255,0.5); }
+
+.science-header { text-align: center; margin-bottom: 72px; position: relative; z-index: 1; }
+
+.science-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.science-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 36px 30px;
+  transition: all 0.3s;
+}
+.science-card:hover { background: rgba(124,92,191,0.12); border-color: rgba(196,181,232,0.2); transform: translateY(-3px); }
+
+.science-card-num {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--accent-mid);
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.science-card-headline {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.science-card-body {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+.science-card-source {
+  font-size: 0.67rem;
+  color: rgba(255,255,255,0.25);
+  font-weight: 400;
+  line-height: 1.5;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ─────────────────────────────
+   MANIFESTO — warm, invite
+───────────────────────────── */
+.manifesto {
+  background: var(--bg-warm);
+  text-align: center;
+  padding: 120px 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.manifesto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 50%, rgba(245,169,122,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.manifesto-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+
+.manifesto .eyebrow { justify-content: center; display: flex; color: var(--accent); }
+
+.manifesto-inner h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 48px;
+}
+
+.manifesto-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 48px;
+  text-align: right;
+}
+html[lang="en"] .manifesto-lines { text-align: left; }
+
+.manifesto-line {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-soft);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--card-border);
+  line-height: 1.8;
+  transition: color 0.25s, padding-right 0.25s;
+}
+html[lang="en"] .manifesto-line { transition: color 0.25s, padding-left 0.25s; }
+.manifesto-line:hover { color: var(--accent); padding-right: 8px; }
+html[lang="en"] .manifesto-line:hover { padding-right: 0; padding-left: 8px; }
+.manifesto-line:first-child { border-top: 1px solid var(--card-border); }
+
+/* ─────────────────────────────
+   MEMBERSHIP
+───────────────────────────── */
+.membership { background: var(--bg-alt); padding: 120px 52px; }
+
+.membership-header { text-align: center; margin-bottom: 64px; }
+
+.plan-wrap { max-width: 440px; margin: 0 auto; }
+
+.plan-card {
+  background: white;
+  border-radius: 24px;
+  padding: 52px 44px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(124,92,191,0.12);
+  border: 2px solid var(--accent-light);
+  position: relative;
+  overflow: hidden;
+}
+.plan-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--peach), var(--sun));
+}
+
+.plan-badge {
+  display: inline-block;
+  background: var(--accent-pale);
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 6px 18px;
+  border-radius: 40px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.plan-name {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.plan-price {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.plan-period {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* No-commitment line */
+.plan-no-commitment {
+  background: linear-gradient(135deg, var(--peach-light) 0%, var(--sun-light) 100%);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+  border: 1px solid rgba(245,169,122,0.25);
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 32px;
+  text-align: right;
+}
+html[lang="en"] .plan-features { text-align: left; }
+
+.plan-features li {
+  padding: 10px 0;
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 400;
+}
+.plan-features li:last-child { border-bottom: none; }
+.plan-features li::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.cta-join {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--peach) 100%);
+  color: #fff;
+  padding: 18px 56px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  box-shadow: 0 10px 32px rgba(124,92,191,0.3);
+  width: 100%;
+}
+.cta-join:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(245,169,122,0.4); }
+
+.plan-note {
+  margin-top: 16px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.membership-note {
+  max-width: 560px;
+  margin: 40px auto 0;
+  text-align: center;
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 30px 36px;
+}
+.membership-note p {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  font-weight: 400;
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+.membership-note p:last-child { margin-bottom: 0; color: var(--muted); font-size: 0.78rem; }
+
+.future-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 56px;
+  margin-bottom: 16px;
+  text-align: center;
+  opacity: 0.5;
+}
+
+.plans-future {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.plan-future {
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 32px 26px;
+  text-align: center;
+  position: relative;
+  opacity: 0.4;
+  pointer-events: none;
+  user-select: none;
+}
+.plan-future-tag {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-border);
+  color: var(--muted);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 14px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.plan-future-name { font-size: 0.62rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.plan-future-price { font-size: 2rem; font-weight: 900; color: var(--muted); margin-bottom: 3px; letter-spacing: -0.03em; }
+.plan-future-period { font-size: 0.76rem; color: var(--muted); margin-bottom: 20px; }
+.plan-future-features { list-style: none; margin-bottom: 20px; text-align: right; }
+html[lang="en"] .plan-future-features { text-align: left; }
+.plan-future-features li { padding: 7px 0; font-size: 0.8rem; color: var(--muted); border-bottom: 1px solid var(--card-border); display: flex; align-items: center; gap: 8px; }
+.plan-future-features li:last-child { border-bottom: none; }
+.plan-future-features li::before { content: ''; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); flex-shrink: 0; opacity: 0.5; }
+.plan-future-btn { display: block; width: 100%; padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; border: 1.5px solid var(--card-border); color: var(--muted); background: transparent; font-family: inherit; letter-spacing: 1px; cursor: default; text-transform: uppercase; }
+
+/* ─────────────────────────────
+   VALUES
+───────────────────────────── */
+.values { background: var(--bg); padding: 120px 52px; }
+
+.values-header { text-align: center; margin-bottom: 64px; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.value-item {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  background: white;
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  padding: 32px 26px;
+  transition: all 0.3s;
+}
+.value-item:hover { border-color: var(--accent-light); box-shadow: 0 10px 32px rgba(124,92,191,0.08); transform: translateY(-3px); }
+
+.value-icon {
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent-pale);
+  border-radius: 12px;
+}
+
+.value-item:nth-child(2) .value-icon { background: var(--coral-light); }
+.value-item:nth-child(3) .value-icon { background: var(--sun-light); }
+.value-item:nth-child(4) .value-icon { background: var(--sky-light); }
+.value-item:nth-child(5) .value-icon { background: var(--peach-light); }
+.value-item:nth-child(6) .value-icon { background: var(--accent-pale); }
+
+.value-item h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 7px; color: var(--text); }
+.value-item p { font-size: 0.83rem; color: var(--muted); font-weight: 400; line-height: 1.85; }
+
+/* ─────────────────────────────
+   SIGNUP — warm + joyful
+───────────────────────────── */
+.signup {
+  background: linear-gradient(135deg, var(--accent) 0%, #5B3FA8 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 52px;
+}
+
+.signup::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 30%, rgba(245,169,122,0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 70%, rgba(245,200,66,0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.signup-inner { max-width: 540px; margin: 0 auto; position: relative; z-index: 1; }
+
+.signup .eyebrow { color: rgba(255,255,255,0.7); display: block; }
+.signup .section-title { color: #fff; }
+
+.signup-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 480px;
+  margin: 0 auto;
+  font-weight: 500;
+  line-height: 1.9;
+}
+
+.signup-form {
+  margin: 40px auto 0;
+  display: flex;
+  gap: 10px;
+  max-width: 480px;
+}
+
+.signup-form input {
+  flex: 1;
+  padding: 16px 22px;
+  border-radius: 40px;
+  border: none;
+  background: rgba(255,255,255,0.15);
+  font-size: 0.88rem;
+  font-family: inherit;
+  direction: rtl;
+  color: #fff;
+  outline: none;
+  transition: background 0.2s;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(8px);
+}
+html[lang="en"] .signup-form input { direction: ltr; }
+.signup-form input:focus { background: rgba(255,255,255,0.22); }
+.signup-form input::placeholder { color: rgba(255,255,255,0.5); }
+
+.signup-form button {
+  background: white;
+  color: var(--accent);
+  border: none;
+  padding: 16px 28px;
+  border-radius: 40px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.signup-form button:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.2); }
+
+.signup-note {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 16px;
+  letter-spacing: 0.3px;
+  font-weight: 500;
+}
+
+/* ─────────────────────────────
+   FOOTER
+───────────────────────────── */
+footer {
+  background: var(--bg-deeper);
+  color: rgba(255,255,255,0.3);
+  text-align: center;
+  padding: 52px;
+  font-size: 0.78rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+footer a { color: rgba(196,181,232,0.6); text-decoration: none; transition: color 0.2s; }
+footer a:hover { color: var(--accent-light); }
+
+.footer-logo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 12px;
+  display: block;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+}
+.footer-divider {
+  width: 40px; height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 20px auto;
+}
+
+/* ─────────────────────────────
+   SECTION HEADER CENTER UTIL
+───────────────────────────── */
+.header-center { text-align: center; }
+.header-center .section-sub { margin: 0 auto; }
+
+/* ─────────────────────────────
+   REVEAL ANIMATION
+───────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────
+   RESPONSIVE
+───────────────────────────── */
+@media (max-width: 960px) {
+  nav { padding: 16px 24px; }
+  nav ul { display: none; }
+  section, .science, .manifesto, .signup, .what-is, .community, .nudge, .promise, .how, .membership, .values { padding: 80px 24px; }
+  .what-grid, .community-inner, .nudge-grid { grid-template-columns: 1fr; gap: 48px; }
+  .promise-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .signup-form { flex-direction: column; }
+  .science-grid { grid-template-columns: 1fr 1fr; }
+  .hero { padding: 120px 24px 80px; }
+  .hero-social-proof { gap: 28px; }
+  .proof-divider { display: none; }
+  .wellness-bar { flex-wrap: wrap; }
+  .wellness-item { flex: 1 1 30%; }
+}
+
+@media (max-width: 600px) {
+  .promise-grid { grid-template-columns: 1fr; }
+  .what-tiles { grid-template-columns: 1fr 1fr; }
+  .tile.tile-wide { grid-column: span 2; }
+  .hero-social-proof { flex-direction: column; gap: 24px; }
+  .plans-future { grid-template-columns: 1fr; max-width: 340px; }
+  .science-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .plan-card { padding: 40px 26px; }
+  .wellness-item { flex: 1 1 45%; }
+}
+
+/* ─────────────────────────────
+   HERO 3D ORB
+───────────────────────────── */
+.hero-orb {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  transform: translateY(-50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%,
+    rgba(245,200,66,0.55) 0%,
+    rgba(245,169,122,0.45) 30%,
+    rgba(124,92,191,0.35) 65%,
+    rgba(28,20,48,0.5) 100%);
+  box-shadow:
+    0 0 60px rgba(245,169,122,0.25),
+    0 0 120px rgba(124,92,191,0.15),
+    inset -30px -30px 60px rgba(28,20,48,0.4),
+    inset 20px 20px 40px rgba(255,255,255,0.15);
+  animation: orbFloat 14s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(0);
+}
+html[dir="ltr"] .hero-orb { left: auto; right: 8%; }
+@media (max-width: 960px) { .hero-orb { display: none; } }
+
+.hero-orb-2 {
+  position: absolute;
+  bottom: 12%;
+  right: 6%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%,
+    rgba(107,174,214,0.55) 0%,
+    rgba(124,92,191,0.35) 50%,
+    rgba(28,20,48,0.4) 100%);
+  box-shadow:
+    0 0 40px rgba(107,174,214,0.2),
+    inset -20px -20px 40px rgba(28,20,48,0.3),
+    inset 14px 14px 28px rgba(255,255,255,0.12);
+  animation: orbFloat2 18s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(0);
+}
+html[dir="ltr"] .hero-orb-2 { right: auto; left: 6%; }
+@media (max-width: 960px) { .hero-orb-2 { display: none; } }
+
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: scale(1); }
+  33% { transform: translateY(-14px) scale(1.04); }
+  66% { transform: translateY(8px) scale(0.97); }
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  33% { transform: translateY(calc(-50% - 18px)) scale(1.04); }
+  66% { transform: translateY(calc(-50% + 10px)) scale(0.97); }
+}
+
+/* ─────────────────────────────
+   FOOTER V6
+───────────────────────────── */
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.footer-brand { text-align: right; }
+html[lang="en"] .footer-brand { text-align: left; }
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.footer-logo-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--peach);
+  flex-shrink: 0;
+}
+.footer-tagline {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.footer-url {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: right;
+}
+html[lang="en"] .footer-links { text-align: left; }
+.footer-links a {
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--peach); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* Signup trust badges */
+.signup-icon {
+  margin-bottom: 24px;
+}
+.signup-trust {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+.signup-trust span {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    <div>
+      PhoneLess Day
+      <div class="nav-identity" data-he="יום ללא טלפון" data-en="One Day Without Your Phone">יום ללא טלפון</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#what" data-he="מה זה" data-en="About">מה זה</a></li>
+      <li><a href="#promise" data-he="ההבטחה" data-en="The Promise">ההבטחה</a></li>
+      <li><a href="#community" data-he="קהילה" data-en="Community">קהילה</a></li>
+      <li><a href="#science" data-he="המדע" data-en="Science">המדע</a></li>
+      <li><a href="#membership" data-he="חברות" data-en="Membership">חברות</a></li>
+      <li><a href="#signup" class="nav-cta" data-he="הצטרפו" data-en="Join Us">הצטרפו</a></li>
+    </ul>
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Subtle background blobs — warmth only, not the focus -->
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+
+  <!-- Warm lifestyle SVG illustration — person in nature, phone down -->
+  <svg class="hero-illustration" width="900" height="380" viewBox="0 0 900 380" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Ground / horizon -->
+    <ellipse cx="450" cy="340" rx="380" ry="32" fill="#F5A97A" opacity="0.25"/>
+    <!-- Rolling hills -->
+    <path d="M60 340 Q180 280 310 310 Q400 330 450 340 Q500 330 590 290 Q700 250 850 310 L850 380 L60 380 Z" fill="#F5C842" opacity="0.18"/>
+    <path d="M0 360 Q120 310 260 330 Q350 345 450 340 Q550 335 650 315 Q760 295 900 330 L900 380 L0 380 Z" fill="#F5A97A" opacity="0.15"/>
+    <!-- Sun -->
+    <circle cx="700" cy="120" r="52" fill="#F5C842" opacity="0.38"/>
+    <circle cx="700" cy="120" r="36" fill="#F5C842" opacity="0.5"/>
+    <!-- Sun rays -->
+    <line x1="700" y1="52" x2="700" y2="38" stroke="#F5C842" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="748" y1="72" x2="758" y2="62" stroke="#F5C842" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="768" y1="120" x2="782" y2="120" stroke="#F5C842" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="748" y1="168" x2="758" y2="178" stroke="#F5C842" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <line x1="652" y1="72" x2="642" y2="62" stroke="#F5C842" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+    <!-- Person sitting — simple and warm -->
+    <!-- Body -->
+    <path d="M430 280 Q428 255 432 235 Q436 215 440 210" stroke="#7C5CBF" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Head -->
+    <circle cx="440" cy="200" r="18" fill="none" stroke="#7C5CBF" stroke-width="3"/>
+    <!-- Hair suggestion -->
+    <path d="M428 196 Q432 186 440 184 Q448 182 453 188" stroke="#F5A97A" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Arms — raised/open, looking up -->
+    <path d="M432 235 Q415 225 408 215" stroke="#7C5CBF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M432 240 Q450 228 458 218" stroke="#7C5CBF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Legs seated -->
+    <path d="M430 280 Q415 295 400 300 Q388 302 380 298" stroke="#7C5CBF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M430 280 Q445 295 455 305 Q462 312 468 308" stroke="#7C5CBF" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Phone face-down on ground beside person -->
+    <rect x="390" y="310" width="26" height="16" rx="3" fill="none" stroke="#F07B6A" stroke-width="2.5" opacity="0.7"/>
+    <line x1="393" y1="314" x2="413" y2="314" stroke="#F07B6A" stroke-width="1.5" opacity="0.4"/>
+    <!-- Small birds/swallows in the air — awareness -->
+    <path d="M300 180 Q305 175 310 180 Q315 175 320 180" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <path d="M560 150 Q565 145 570 150 Q575 145 580 150" stroke="#F5A97A" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+    <path d="M200 220 Q204 216 208 220 Q212 216 216 220" stroke="#F5C842" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4"/>
+    <!-- Tree silhouette -->
+    <line x1="590" y1="340" x2="590" y2="250" stroke="#7C5CBF" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+    <circle cx="590" cy="232" r="24" fill="#7C5CBF" opacity="0.12"/>
+    <circle cx="574" cy="245" r="16" fill="#7C5CBF" opacity="0.1"/>
+    <circle cx="606" cy="242" r="18" fill="#7C5CBF" opacity="0.1"/>
+  </svg>
+
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="hero-orb-2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-pill">
+      <span class="hero-pill-dot"></span>
+      <span data-he="יום ללא טלפון — פעם בשבוע" data-en="One Day Without Phone — Once a Week">יום ללא טלפון — פעם בשבוע</span>
+    </div>
+
+    <h1>
+      <em data-he="החיים קורים כאן." data-en="Life happens here.">החיים קורים כאן.</em><br>
+      <span data-he="יום אחד בשבוע ללא טלפון." data-en="One day a week without your phone.">יום אחד בשבוע ללא טלפון.</span>
+      <span class="hero-subline" data-he="קהילה עולמית שבוחרת נוכחות על פני פיד, פעם בשבוע." data-en="A global community choosing presence over feed, once a week.">קהילה עולמית שבוחרת נוכחות על פני פיד, פעם בשבוע.</span>
+    </h1>
+
+    <p class="hero-desc" data-he="לא נגד טכנולוגיה. בעד בני אדם." data-en="Not against technology. For humans.">לא נגד טכנולוגיה. בעד בני אדם.</p>
+
+    <div class="hero-actions">
+      <a href="#signup" class="btn-primary" data-he="רוצה להצטרף" data-en="Join the community">רוצה להצטרף</a>
+      <a href="#what" class="btn-ghost" data-he="ספרו לי עוד" data-en="Tell me more">ספרו לי עוד</a>
+    </div>
+
+    <div class="hero-social-proof">
+      <div class="proof-item">
+        <span class="proof-num">01</span>
+        <span class="proof-label" data-he="יום בשבוע, הכל משתנה" data-en="Day a week, everything changes">יום בשבוע, הכל משתנה</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num" data-he="חינם" data-en="Free">חינם</span>
+        <span class="proof-label" data-he="ללא עלות, ללא התחייבות" data-en="No cost, no commitment">ללא עלות, ללא התחייבות</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <span class="proof-num">×6</span>
+        <span class="proof-label" data-he="השפעה על שאר השבוע" data-en="Impact on the other six days">השפעה על שאר השבוע</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="what-is" id="what">
+  <div class="container">
+    <div class="what-grid">
+      <div class="what-text reveal">
+        <span class="eyebrow" data-he="מה זה PhoneLess Day" data-en="What is PhoneLess Day">מה זה PhoneLess Day</span>
+        <h2 class="section-title" data-he="בוחרים נוכחות." data-en="Choosing presence.">בוחרים נוכחות.</h2>
+        <!-- Positive framing first — lead with the gain -->
+        <div class="what-positive">
+          <p data-he="יש כאן משהו שמחכה לך: שקט שלא ידעת שחסר לך, שיחות שמגיעות לעומק, רעיונות שנולדים מהשקט. זה לא ויתור. זה שדרוג." data-en="Something is waiting for you here: quiet you did not know you were missing, conversations that go deep, ideas born from stillness. This is not giving up. This is an upgrade.">יש כאן משהו שמחכה לך: שקט שלא ידעת שחסר לך, שיחות שמגיעות לעומק, רעיונות שנולדים מהשקט. זה לא ויתור. זה שדרוג.</p>
+        </div>
+        <p class="body-copy" data-he="הטלפון הוא כלי מדהים. יש לנו ספריות בכיס, ניווט מיידי, שיחות פנים אל פנים עם אנשים בצד השני של העולם. אנחנו לא נגד טכנולוגיה. אנחנו בעד בני אדם." data-en="Phones are amazing. Libraries in your pocket, instant navigation, face-to-face calls with someone on the other side of the world. We are not anti-technology. We are pro-human.">הטלפון הוא כלי מדהים. יש לנו ספריות בכיס, ניווט מיידי, שיחות פנים אל פנים עם אנשים בצד השני של העולם. אנחנו לא נגד טכנולוגיה. אנחנו בעד בני אדם.</p>
+        <div class="invite-block">
+          <p data-he='"בוחרים יום אחד בשבוע. מניחים את הטלפון. ורואים מה מגלים."' data-en='"Pick one day a week. Put down the phone. See what you discover."'>"בוחרים יום אחד בשבוע. מניחים את הטלפון. ורואים מה מגלים."</p>
+        </div>
+        <p class="body-copy" data-he="כל אחד בוחר את היום שמתאים לו. אין כלל אחד נכון. יש רק קהילה ששומרת אחד על השני." data-en="Everyone picks the day that works for them. No single right rule. Just a community that looks out for each other.">כל אחד בוחר את היום שמתאים לו. אין כלל אחד נכון. יש רק קהילה ששומרת אחד על השני.</p>
+      </div>
+      <div class="what-tiles reveal">
+        <div class="tile tile-wide">
+          <div class="tile-wide-inner">
+            <span class="tile-wide-icon">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="22" cy="22" r="16" stroke="#7C5CBF" stroke-width="2"/>
+                <circle cx="14" cy="18" r="2.5" fill="#7C5CBF"/>
+                <circle cx="22" cy="18" r="2.5" fill="#7C5CBF"/>
+                <circle cx="30" cy="18" r="2.5" fill="#7C5CBF"/>
+                <path d="M14 26 Q22 32 30 26" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </span>
+            <div>
+              <h4 data-he="תנועה עולמית" data-en="A global movement">תנועה עולמית</h4>
+              <p data-he="אנשים בכל העולם עושים את זה ביחד. כשאתה מניח את הטלפון, אתה חלק ממשהו גדול." data-en="People around the world doing this together. When you put down the phone, you are part of something bigger.">אנשים בכל העולם עושים את זה ביחד. כשאתה מניח את הטלפון, אתה חלק ממשהו גדול.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 22 L4 12 L20 4 L36 12 L36 22" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="14" y="24" width="12" height="12" rx="2" stroke="#7C5CBF" stroke-width="2" fill="none"/>
+            </svg>
+          </span>
+          <h4 data-he="אירועים שבועיים" data-en="Weekly events">אירועים שבועיים</h4>
+          <p data-he="ארוחות, הליכות, סדנאות. פעם בשבוע, בלי מסכים." data-en="Meals, walks, workshops. Once a week, no screens.">ארוחות, הליכות, סדנאות. פעם בשבוע, בלי מסכים.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 8 L21.8 18.2 L32 20 L21.8 21.8 L20 32 L18.2 21.8 L8 20 L18.2 18.2 Z" stroke="#F5A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </span>
+          <h4 data-he="הטבות ושותפים" data-en="Perks and partners">הטבות ושותפים</h4>
+          <p data-he="הנחות בעסקים שותפים בכל העולם." data-en="Discounts at partner businesses worldwide.">הנחות בעסקים שותפים בכל העולם.</p>
+        </div>
+        <div class="tile">
+          <span class="tile-icon">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="6" y="8" width="28" height="22" rx="3" stroke="#7C5CBF" stroke-width="2" fill="none"/>
+              <path d="M6 14 L34 14" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="11" r="1.5" fill="#7C5CBF"/>
+              <circle cx="17" cy="11" r="1.5" fill="#7C5CBF"/>
+            </svg>
+          </span>
+          <h4 data-he="קהילה פרטית" data-en="Private community">קהילה פרטית</h4>
+          <p data-he="תמיכה, תוכן, כלים בלעדיים לחברים." data-en="Support, content, exclusive tools for members.">תמיכה, תוכן, כלים בלעדיים לחברים.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE — moved UP, before nudge -->
+<section class="promise" id="promise">
+  <div class="container">
+    <div class="promise-header reveal">
+      <span class="eyebrow" data-he="5 דברים שיחזרו אליך" data-en="5 things that come back to you">5 דברים שיחזרו אליך</span>
+      <h2 class="section-title" data-he="יום אחד. עולם שלם חוזר." data-en="One day. A whole world returns.">יום אחד. עולם שלם חוזר.</h2>
+      <p class="section-sub" data-he="זה לא על מה שאתה מוותר. זה על מה שחוזר אליך." data-en="It is not about what you give up. It is about what comes back to you.">זה לא על מה שאתה מוותר. זה על מה שחוזר אליך.</p>
+    </div>
+
+    <!-- Wellness bar — 5 states that return -->
+    <div class="wellness-bar reveal">
+      <div class="wellness-item">
+        <span class="wellness-icon">
+          <!-- Moon / Sleep -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 6 C14 6 10 10 10 14 C10 18 14 22 18 22 C15 22 10 19 10 14 C10 9 14 6 18 6 Z" fill="#7C5CBF" opacity="0.7"/>
+            <path d="M20 4 C15 5 11 9 11 14 C11 19 15 23 20 24 C14 24 8 19 8 14 C8 9 13 4 20 4 Z" stroke="#7C5CBF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="21" cy="7" r="1" fill="#F5C842"/>
+            <circle cx="24" cy="11" r="1.2" fill="#F5C842" opacity="0.7"/>
+          </svg>
+        </span>
+        <span class="wellness-label" data-he="שינה" data-en="Sleep">שינה</span>
+      </div>
+      <div class="wellness-item">
+        <span class="wellness-icon">
+          <!-- Spark / Creativity -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 4 L15.4 11.6 L22 12 L15.4 12.8 L14 20 L12.6 12.8 L6 12 L12.6 11.6 Z" stroke="#F5C842" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M22 6 L22.8 9 L26 9.8 L22.8 10.6 L22 14 L21.2 10.6 L18 9.8 L21.2 9 Z" stroke="#F5A97A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.7"/>
+          </svg>
+        </span>
+        <span class="wellness-label" data-he="יצירה" data-en="Creativity">יצירה</span>
+      </div>
+      <div class="wellness-item">
+        <span class="wellness-icon">
+          <!-- Two people / Connection -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="10" cy="9" r="3" stroke="#F07B6A" stroke-width="1.8" fill="none"/>
+            <circle cx="18" cy="9" r="3" stroke="#F07B6A" stroke-width="1.8" fill="none"/>
+            <path d="M4 22 C4 18 6.7 15 10 15" stroke="#F07B6A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M18 15 C21.3 15 24 18 24 22" stroke="#F07B6A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M10 15 C11.2 16 12.5 16.5 14 16.5 C15.5 16.5 16.8 16 18 15" stroke="#F07B6A" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="wellness-label" data-he="חיבור" data-en="Connection">חיבור</span>
+      </div>
+      <div class="wellness-item">
+        <span class="wellness-icon">
+          <!-- Waves / Calm -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 10 Q7 7 10 10 Q13 13 16 10 Q19 7 22 10 Q25 13 28 10" stroke="#6BAED6" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            <path d="M4 16 Q7 13 10 16 Q13 19 16 16 Q19 13 22 16 Q25 19 28 16" stroke="#6BAED6" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M4 22 Q7 19 10 22 Q13 25 16 22 Q19 19 22 22 Q25 25 28 22" stroke="#6BAED6" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+          </svg>
+        </span>
+        <span class="wellness-label" data-he="שלווה" data-en="Calm">שלווה</span>
+      </div>
+      <div class="wellness-item">
+        <span class="wellness-icon">
+          <!-- Sun / Joy -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="14" cy="14" r="5.5" stroke="#F5C842" stroke-width="2" fill="none"/>
+            <line x1="14" y1="3" x2="14" y2="1" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <line x1="14" y1="27" x2="14" y2="25" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <line x1="3" y1="14" x2="1" y2="14" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <line x1="27" y1="14" x2="25" y2="14" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6.2" y1="6.2" x2="4.8" y2="4.8" stroke="#F5C842" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="23.2" y1="23.2" x2="21.8" y2="21.8" stroke="#F5C842" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="21.8" y1="6.2" x2="23.2" y2="4.8" stroke="#F5C842" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="4.8" y1="23.2" x2="6.2" y2="21.8" stroke="#F5C842" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wellness-label" data-he="שמחה" data-en="Joy">שמחה</span>
+      </div>
+    </div>
+
+    <div class="promise-grid">
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M36 14 C30 10 22 12 18 18 C14 24 16 32 22 36 C24 37.2 24 40 24 42" stroke="#F5A97A" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12 18 C10 16 10 12 13 10 C16 8 20 10 20 14" stroke="#F5A97A" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5"/>
+            <circle cx="24" cy="43" r="1.5" fill="#F5A97A"/>
+            <path d="M18 42 L30 42" stroke="#F5A97A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h3 data-he="שינה עמוקה חוזרת" data-en="Deep sleep returns">שינה עמוקה חוזרת</h3>
+        <p data-he="מערכת העצבים מרגיעה. הטלפון לא ממתין בראש. השינה שיפרת ביום אחד מה שנים לא הצלחת." data-en="The nervous system settles. The phone is not waiting in your head. One day improves what years could not.">מערכת העצבים מרגיעה. הטלפון לא ממתין בראש. השינה שיפרת ביום אחד מה שנים לא הצלחת.</p>
+      </div>
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 8 C16 8 10 14 10 20 C10 25 13 28 16 30 L16 36 L24 40 L32 36 L32 30 C35 28 38 25 38 20 C38 14 32 8 24 8 Z" stroke="#F5C842" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M18 26 C18 26 20 22 24 22 C28 22 30 26 30 26" stroke="#F5C842" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M20 16 C20 16 21.5 18 24 18 C26.5 18 28 16 28 16" stroke="#F5C842" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6"/>
+          </svg>
+        </span>
+        <h3 data-he="יצירתיות מתעוררת" data-en="Creativity wakes up">יצירתיות מתעוררת</h3>
+        <p data-he="כשהמוח עוצר לצרוך, הוא מתחיל ליצור. הרעיונות הגדולים ביותר שהיו לך באו מרגע שיעמום." data-en="When the mind stops consuming, it starts creating. Every great idea you ever had came from a bored moment.">כשהמוח עוצר לצרוך, הוא מתחיל ליצור. הרעיונות הגדולים ביותר שהיו לך באו מרגע שיעמום.</p>
+      </div>
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 10 L40 10 C41.1 10 42 10.9 42 12 L42 30 C42 31.1 41.1 32 40 32 L16 32 L8 40 L8 32 C6.9 32 6 31.1 6 30 L6 12 C6 10.9 6.9 10 8 10 Z" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M14 19 L34 19" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 24 L26 24" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h3 data-he="חיבורים אמיתיים" data-en="Real connections">חיבורים אמיתיים</h3>
+        <p data-he="כשהטלפון לא על השולחן, השיחות משתנות. אנשים מסתכלים בעיניים. שומעים. נוכחים לגמרי." data-en="When the phone is not on the table, conversations change. People look into each other's eyes. They listen. Fully present.">כשהטלפון לא על השולחן, השיחות משתנות. אנשים מסתכלים בעיניים. שומעים. נוכחים לגמרי.</p>
+      </div>
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 22 Q10 14 18 14 Q26 14 30 18" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M6 28 Q10 22 18 22 Q26 22 30 26" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+            <path d="M6 34 Q10 30 18 30 Q26 30 30 34" stroke="#6BAED6" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <circle cx="38" cy="22" r="6" stroke="#6BAED6" stroke-width="2" fill="none"/>
+            <path d="M36 22 L38 24 L42 20" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <h3 data-he="שלווה שהיתה שם" data-en="Calm that was always there">שלווה שהיתה שם</h3>
+        <p data-he="הרחוב, הצמחים, ריח הקפה. פרטים שהיו שם כל הזמן וחכו שתשים לב." data-en="The street, the plants, the smell of coffee. Details that were always there, waiting for you to notice.">הרחוב, הצמחים, ריח הקפה. פרטים שהיו שם כל הזמן וחכו שתשים לב.</p>
+      </div>
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="9" stroke="#F5C842" stroke-width="2" fill="none"/>
+            <path d="M24 8 L24 5" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 43 L24 40" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 24 L5 24" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M43 24 L40 24" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12.7 12.7 L10.6 10.6" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M37.4 37.4 L35.3 35.3" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M35.3 12.7 L37.4 10.6" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M10.6 37.4 L12.7 35.3" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <h3 data-he="שמחה בסיסית" data-en="Basic joy">שמחה בסיסית</h3>
+        <p data-he="בוקר ללא גלילה. ארוחה ללא צילום. שיחה ללא הפרעה. זו השמחה שחיכתה לך כל הזמן." data-en="A morning without scrolling. A meal without photographing. A conversation without interruption. This is the joy that was always waiting.">בוקר ללא גלילה. ארוחה ללא צילום. שיחה ללא הפרעה. זו השמחה שחיכתה לך כל הזמן.</p>
+      </div>
+      <div class="promise-card reveal">
+        <span class="promise-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 38 L10 24 C7 21 7 16 10 13 C13 10 18 10 21 13 L24 16 L27 13 C30 10 35 10 38 13 C41 16 41 21 38 24 Z" stroke="#F5A97A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M18 20 C18 20 20 24 24 24 C28 24 30 20 30 20" stroke="#F5A97A" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+          </svg>
+        </span>
+        <h3 data-he="ילדים שרוצים עוד" data-en="Kids who want more">ילדים שרוצים עוד</h3>
+        <p data-he="כשאתה נוכח באמת, הם מרגישים את זה. משחקים ארוכים יותר. צחוק עמוק יותר. חיבורים שנשארים." data-en="When you are truly present, they feel it. Longer play. Deeper laughter. Connections that stay.">כשאתה נוכח באמת, הם מרגישים את זה. משחקים ארוכים יותר. צחוק עמוק יותר. חיבורים שנשארים.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY — moved up, before nudge -->
+<section class="community" id="community">
+  <div class="container">
+    <div class="community-inner">
+      <div class="community-text reveal">
+        <span class="eyebrow" data-he="קהילה" data-en="Community">קהילה</span>
+        <h2 class="section-title" data-he="אתה לא עושה את זה לבד." data-en="You are not doing this alone.">אתה לא עושה את זה לבד.</h2>
+        <p data-he="זה מה שמייחד את PhoneLess Day מכל אפליקציית וולנס שנסית פעם. לא אתה מול הטלפון. אתה בתוך קהילה של אנשים שמחזיקים אחד את השני." data-en="This is what makes PhoneLess Day different from every wellness app you have tried. Not you versus the phone. You inside a community of people who hold each other.">זה מה שמייחד את PhoneLess Day מכל אפליקציית וולנס שנסית פעם. לא אתה מול הטלפון. אתה בתוך קהילה של אנשים שמחזיקים אחד את השני.</p>
+        <p data-he="פעם בשבוע נפגשים במיקום נבחר לאירוע קהילתי. בלי מסכים. בלי סטוריז. רק בני אדם ואוכל טוב." data-en="Once a week we meet at a chosen location for a community event. No screens. No stories. Just humans and good food.">פעם בשבוע נפגשים במיקום נבחר לאירוע קהילתי. בלי מסכים. בלי סטוריז. רק בני אדם ואוכל טוב.</p>
+        <div class="community-badges">
+          <div class="community-badge"><span class="dot"></span><span data-he="מפגשים שבועיים" data-en="Weekly meetups">מפגשים שבועיים</span></div>
+          <div class="community-badge"><span class="dot"></span><span data-he="ערים ברחבי העולם" data-en="Cities worldwide">ערים ברחבי העולם</span></div>
+          <div class="community-badge"><span class="dot"></span><span data-he="כניסה חינמית" data-en="Free entry">כניסה חינמית</span></div>
+          <div class="community-badge"><span class="dot"></span><span data-he="לכל גיל" data-en="All ages">לכל גיל</span></div>
+        </div>
+      </div>
+      <div class="community-cards reveal">
+        <div class="community-card">
+          <div class="community-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 22 L4 12 L14 4 L24 12 L24 22" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="10" y="15" width="8" height="7" rx="1" stroke="#F07B6A" stroke-width="2" fill="none"/>
+              <path d="M14 4 L14 2" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h4 data-he="מפגשים מקומיים" data-en="Local gatherings">מפגשים מקומיים</h4>
+            <p data-he="בכל עיר, חברי PhoneLess Day נפגשים פעם בשבוע. ארוחות, הליכות, שיחות." data-en="In every city, PhoneLess Day members meet once a week. Meals, walks, conversations.">בכל עיר, חברי PhoneLess Day נפגשים פעם בשבוע. ארוחות, הליכות, שיחות.</p>
+          </div>
+        </div>
+        <div class="community-card">
+          <div class="community-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="10" cy="9" r="3.5" stroke="#F07B6A" stroke-width="2" fill="none"/>
+              <circle cx="18" cy="9" r="3.5" stroke="#F07B6A" stroke-width="2" fill="none"/>
+              <path d="M3 22 C3 18 6 15 10 15" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M18 15 C22 15 25 18 25 22" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M10 15 C11.3 16 12.6 16.5 14 16.5 C15.4 16.5 16.7 16 18 15" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h4 data-he="חיבורים אמיתיים" data-en="Real connections">חיבורים אמיתיים</h4>
+            <p data-he="אנשים שמרגישים אותו דבר כמוך. שמחפשים אותו דבר. שנהנים לדבר עם אנשים אמיתיים." data-en="People who feel the same as you. Looking for the same thing. Who enjoy talking to real people.">אנשים שמרגישים אותו דבר כמוך. שמחפשים אותו דבר. שנהנים לדבר עם אנשים אמיתיים.</p>
+          </div>
+        </div>
+        <div class="community-card">
+          <div class="community-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="9" width="20" height="15" rx="2.5" stroke="#F07B6A" stroke-width="2" fill="none"/>
+              <path d="M4 13 L24 13" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M9 5 L9 9" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19 5 L19 9" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="9" cy="17.5" r="1.2" fill="#F07B6A"/>
+              <circle cx="14" cy="17.5" r="1.2" fill="#F07B6A"/>
+              <circle cx="19" cy="17.5" r="1.2" fill="#F07B6A"/>
+            </svg>
+          </div>
+          <div>
+            <h4 data-he="אירועים מיוחדים" data-en="Special events">אירועים מיוחדים</h4>
+            <p data-he="כנסים, סדנאות, מסיבות, קמפינג, ספורט. כל אירוע בלי טלפונים." data-en="Conferences, workshops, parties, camping, sports. Every event phone-free.">כנסים, סדנאות, מסיבות, קמפינג, ספורט. כל אירוע בלי טלפונים.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="how-header reveal">
+      <span class="eyebrow" data-he="איך זה עובד" data-en="How It Works">איך זה עובד</span>
+      <h2 class="section-title" data-he="פשוט. אנושי. שלך." data-en="Simple. Human. Yours.">פשוט. אנושי. שלך.</h2>
+      <p class="section-sub" style="margin:0 auto" data-he="ארבעה צעדים. אחד כבר עשית." data-en="Four steps. You have already done one.">ארבעה צעדים. אחד כבר עשית.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3 data-he="בוחרים יום" data-en="Choose your day">בוחרים יום</h3>
+        <p data-he="שבת, שישי, ראשון, שלישי. כל יום עובד. כל אחד בוחר את שלו." data-en="Saturday, Friday, Sunday, Tuesday. Any day works. Everyone picks their own.">שבת, שישי, ראשון, שלישי. כל יום עובד. כל אחד בוחר את שלו.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3 data-he="מתחילים בשעה אחת" data-en="Start with one hour">מתחילים בשעה אחת</h3>
+        <p data-he="שעה, שעתיים, בוקר שלם. לא חייבים 24 שעות מיד. הגוף מתרגל בהדרגה." data-en="One hour, two hours, a full morning. No need for 24 hours right away. The body adjusts gradually.">שעה, שעתיים, בוקר שלם. לא חייבים 24 שעות מיד. הגוף מתרגל בהדרגה.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3 data-he="מגיעים לאירוע" data-en="Come to the event">מגיעים לאירוע</h3>
+        <p data-he="פעם בשבוע נפגשים כקהילה. אוכל, שיחות, פעילויות. בלי מסכים. בלי פוזות." data-en="Once a week we gather as a community. Food, conversations, activities. No screens. No posing.">פעם בשבוע נפגשים כקהילה. אוכל, שיחות, פעילויות. בלי מסכים. בלי פוזות.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h3 data-he="נהנים מהיתרונות" data-en="Enjoy the benefits">נהנים מהיתרונות</h3>
+        <p data-he="חברי הקהילה מקבלים הנחות, גישה לאירועים, תוכן בלעדי וקהילה ששומרת עליהם." data-en="Community members get discounts, event access, exclusive content and a community that has their back.">חברי הקהילה מקבלים הנחות, גישה לאירועים, תוכן בלעדי וקהילה ששומרת עליהם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE NUDGE — lighter touch, moved down -->
+<section class="nudge" id="nudge">
+  <div class="container">
+    <div class="nudge-grid">
+      <div class="nudge-text reveal">
+        <span class="eyebrow" data-he="רגע של כנות" data-en="A moment of honesty">רגע של כנות</span>
+        <h2 class="nudge-headline" data-he="הטלפון מדהים. אבל..." data-en="Phones are amazing. But...">הטלפון מדהים. אבל...</h2>
+        <p data-he="המדע ברור: אפילו שעתיים בשבוע בלי הטלפון משנות דברים. ורוב האנשים שמנסים את זה, ממשיכים כי הם רוצים, לא כי הם חייבים." data-en="The science is clear: even two hours a week without the phone changes things. And most people who try it, keep going because they want to, not because they have to.">המדע ברור: אפילו שעתיים בשבוע בלי הטלפון משנות דברים. ורוב האנשים שמנסים את זה, ממשיכים כי הם רוצים, לא כי הם חייבים.</p>
+        <div class="nudge-note" data-he='"יום אחד בשבוע. לא ויתור. שדרוג."' data-en='"One day a week. Not a sacrifice. An upgrade."'>"יום אחד בשבוע. לא ויתור. שדרוג."</div>
+      </div>
+      <div class="nudge-stats reveal">
+        <div class="nudge-stat-card">
+          <div class="nudge-stat-num">7h</div>
+          <div class="nudge-stat-label" data-he="שעות ביום ממוצע על המסך" data-en="Average daily screen time">שעות ביום ממוצע על המסך</div>
+          <div class="nudge-stat-source">DataReportal 2024</div>
+        </div>
+        <div class="nudge-stat-card">
+          <div class="nudge-stat-num">159</div>
+          <div class="nudge-stat-label" data-he="פעמים ביום בודקים את הטלפון" data-en="Phone checks per day, on average">פעמים ביום בודקים את הטלפון</div>
+          <div class="nudge-stat-source">IDC Research</div>
+        </div>
+        <div class="nudge-stat-card">
+          <div class="nudge-stat-num">50</div>
+          <div class="nudge-stat-label" data-he="ימים שלמים בשנה בילינו בטלפון" data-en="Full days per year spent on the phone">ימים שלמים בשנה בילינו בטלפון</div>
+          <div class="nudge-stat-source">DataReportal 2024</div>
+        </div>
+        <div class="nudge-stat-card">
+          <div class="nudge-stat-num">+40%</div>
+          <div class="nudge-stat-label" data-he="שיפור ברווחה נפשית עם פחות מסך" data-en="Improvement in wellbeing with less screen time">שיפור ברווחה נפשית עם פחות מסך</div>
+          <div class="nudge-stat-source">BMC Medicine, 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section class="science" id="science">
+  <div class="container">
+    <div class="science-header reveal">
+      <span class="eyebrow" data-he="המדע מאחורינו" data-en="The science behind us">המדע מאחורינו</span>
+      <h2 class="section-title" data-he="לא תחושות. ממצאים." data-en="Not feelings. Findings.">לא תחושות. ממצאים.</h2>
+      <p class="section-sub" data-he="המחקר מראה שפחות מסך שווה יותר ממה שחשבת." data-en="Research shows that less screen time delivers more than you thought.">המחקר מראה שפחות מסך שווה יותר ממה שחשבת.</p>
+    </div>
+    <div class="science-grid">
+      <div class="science-card reveal">
+        <span class="science-card-num">01</span>
+        <div class="science-card-headline" data-he="הטלפון מרוקן מוח גם כשהוא כבוי." data-en="Your phone drains your brain even when it is off.">הטלפון מרוקן מוח גם כשהוא כבוי.</div>
+        <div class="science-card-body" data-he="כשהטלפון נמצא בהישג יד, הכושר הקוגניטיבי יורד משמעותית, גם אם הוא מכובה לחלוטין." data-en="Cognitive capacity drops significantly when your smartphone is merely within reach, even when switched off completely.">כשהטלפון נמצא בהישג יד, הכושר הקוגניטיבי יורד משמעותית, גם אם הוא מכובה לחלוטין.</div>
+        <div class="science-card-source">University of Texas at Austin, Journal of Consumer Research, 2017</div>
+      </div>
+      <div class="science-card reveal">
+        <span class="science-card-num">02</span>
+        <div class="science-card-headline" data-he="טלפון על השולחן מוריד את עומק השיחה לחצי." data-en="A phone on the table cuts conversation depth in half.">טלפון על השולחן מוריד את עומק השיחה לחצי.</div>
+        <div class="science-card-body" data-he="אפילו נוכחות גלויה של הטלפון מפחיתה אמפתיה, עומק רגשי ואיכות השיחה בין המשתתפים." data-en="Even the visible presence of a phone reduces empathy, emotional depth and conversation quality between participants.">אפילו נוכחות גלויה של הטלפון מפחיתה אמפתיה, עומק רגשי ואיכות השיחה בין המשתתפים.</div>
+        <div class="science-card-source">University of Essex, Environment and Behavior, 2014</div>
+      </div>
+      <div class="science-card reveal">
+        <span class="science-card-num">03</span>
+        <div class="science-card-headline" data-he="פחות מסך = פחות חרדה ודיכאון." data-en="Less screen = less anxiety and depression.">פחות מסך = פחות חרדה ודיכאון.</div>
+        <div class="science-card-body" data-he="ניסוי מבוקר אקראי הוכיח שהפחתת שימוש בסמארטפון הובילה לשיפור משמעותי בחרדה, דיכאון ורווחה כללית." data-en="A randomized controlled trial proved that reducing smartphone use led to significant improvements in anxiety, depression and overall wellbeing.">ניסוי מבוקר אקראי הוכיח שהפחתת שימוש בסמארטפון הובילה לשיפור משמעותי בחרדה, דיכאון ורווחה כללית.</div>
+        <div class="science-card-source">BMC Medicine, Randomized Controlled Trial, 2025</div>
+      </div>
+      <div class="science-card reveal">
+        <span class="science-card-num">04</span>
+        <div class="science-card-headline" data-he="50 ימים שלמים בשנה. על הטלפון." data-en="50 full days a year. On the phone.">50 ימים שלמים בשנה. על הטלפון.</div>
+        <div class="science-card-body" data-he="ממוצע עולמי: 3 שעות ו-46 דקות ביום על הסמארטפון. זה 50 יום ב-365. יום אחד בשבוע ללא הוא 52 ימים שחוזרים אליך." data-en="Global average: 3 hours 46 minutes per day on a smartphone. That is 50 days out of 365. One day a week offline is 52 days returned to you.">ממוצע עולמי: 3 שעות ו-46 דקות ביום על הסמארטפון. זה 50 יום ב-365. יום אחד בשבוע ללא הוא 52 ימים שחוזרים אליך.</div>
+        <div class="science-card-source">DataReportal, Digital 2024 Global Overview</div>
+      </div>
+      <div class="science-card reveal">
+        <span class="science-card-num">05</span>
+        <div class="science-card-headline" data-he="היצירתיות שלך מחכה לשיעמום." data-en="Your creativity is waiting for boredom.">היצירתיות שלך מחכה לשיעמום.</div>
+        <div class="science-card-body" data-he="נוכחות הטלפון מפחיתה חשיבה יצירתית ופתרון בעיות. כשהמוח לא צורך, הוא יוצר. כל הרעיונות הגדולים שהיו לך באו מרגע שיעמום." data-en="The presence of a phone reduces creative thinking and problem solving. When the mind stops consuming, it creates. Every great idea you ever had came from a bored moment.">נוכחות הטלפון מפחיתה חשיבה יצירתית ופתרון בעיות. כשהמוח לא צורך, הוא יוצר. כל הרעיונות הגדולים שהיו לך באו מרגע שיעמום.</div>
+        <div class="science-card-source">PLOS One 2021 + Nature Scientific Reports 2022</div>
+      </div>
+      <div class="science-card reveal">
+        <span class="science-card-num">06</span>
+        <div class="science-card-headline" data-he="יותר חיבורים דיגיטליים, יותר בדידות." data-en="More digital connection, more loneliness.">יותר חיבורים דיגיטליים, יותר בדידות.</div>
+        <div class="science-card-body" data-he="שימוש ממכר ברשתות חברתיות קשור לעלייה בבדידות. הקשר הפנים אל פנים הוא זה שממלא. החיבור הדיגיטלי רק מחדד את הרעב." data-en="Addictive social media use is linked to increased loneliness. Face-to-face connection is what fills you. Digital connection only sharpens the hunger.">שימוש ממכר ברשתות חברתיות קשור לעלייה בבדידות. הקשר הפנים אל פנים הוא זה שממלא. החיבור הדיגיטלי רק מחדד את הרעב.</div>
+        <div class="science-card-source">Journal of Public Health, Springer Nature, 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="manifesto">
+  <div class="manifesto-inner reveal">
+    <span class="eyebrow" data-he="המניפסט שלנו" data-en="Our Manifesto">המניפסט שלנו</span>
+    <h2 data-he="הזמנה לחיות קצת יותר." data-en="An invitation to live a little more.">הזמנה לחיות קצת יותר.</h2>
+    <div class="manifesto-lines">
+      <div class="manifesto-line" data-he="פעם בשבוע, אנחנו בוחרים להיות כאן." data-en="Once a week, we choose to be here.">פעם בשבוע, אנחנו בוחרים להיות כאן.</div>
+      <div class="manifesto-line" data-he="לא כי טכנולוגיה רעה. כי החיים שמחוצה לה טובים." data-en="Not because technology is bad. Because the life outside it is good.">לא כי טכנולוגיה רעה. כי החיים שמחוצה לה טובים.</div>
+      <div class="manifesto-line" data--he="אנחנו אנשים שאוהבים לאכול ביחד, לדבר בגובה עיניים, לצחוק בלי לצלם." data-en="We are people who love eating together, talking eye-to-eye, laughing without filming.">אנחנו אנשים שאוהבים לאכול ביחד, לדבר בגובה עיניים, לצחוק בלי לצלם.</div>
+      <div class="manifesto-line" data-he="המוח שלנו הוא לא ציר זמן. הלב שלנו הוא לא אלגוריתם." data-en="Our minds are not timelines. Our hearts are not algorithms.">המוח שלנו הוא לא ציר זמן. הלב שלנו הוא לא אלגוריתם.</div>
+      <div class="manifesto-line" data-he="ויחד, אנחנו מוכיחים שחיים אמיתיים הם לא רק אפשריים, הם מעולים." data-en="And together, we prove that real life is not just possible, it is extraordinary.">ויחד, אנחנו מוכיחים שחיים אמיתיים הם לא רק אפשריים, הם מעולים.</div>
+    </div>
+    <a href="#signup" class="btn-primary" data-he="אני בפנים" data-en="I am in">אני בפנים</a>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="container">
+    <div class="membership-header reveal">
+      <span class="eyebrow" data-he="חברות" data-en="Membership">חברות</span>
+      <h2 class="section-title" data-he="הצטרפו לתנועה." data-en="Join the movement.">הצטרפו לתנועה.</h2>
+      <p class="section-sub" style="margin:0 auto" data-he="אנחנו בונים קהילה אמיתית, צעד אחר צעד. כרגע בהזמנה בלבד." data-en="We are building a real community, one step at a time. Currently invite only.">אנחנו בונים קהילה אמיתית, צעד אחר צעד. כרגע בהזמנה בלבד.</p>
+    </div>
+
+    <div class="plan-wrap reveal">
+      <div class="plan-card">
+        <div class="plan-badge" data-he="הצטרפות בהזמנה בלבד" data-en="Invite only">הצטרפות בהזמנה בלבד</div>
+        <p class="plan-name" data-he="חברות בסיסית" data-en="Basic Membership">חברות בסיסית</p>
+        <div class="plan-price" data-he="חינם" data-en="Free">חינם</div>
+        <p class="plan-period" data-he="ללא עלות לצמיתות" data-en="Free forever">ללא עלות לצמיתות</p>
+        <!-- No commitment framing -->
+        <div class="plan-no-commitment" data-he="מתחילים בשעה אחת. בלי התחייבות. בלי כרטיס אשראי." data-en="Start with one hour. No commitment. No credit card.">מתחילים בשעה אחת. בלי התחייבות. בלי כרטיס אשראי.</div>
+        <ul class="plan-features">
+          <li data-he="כניסה לכל האירועים השבועיים" data-en="Access to all weekly events">כניסה לכל האירועים השבועיים</li>
+          <li data-he="הנחות בעסקים שותפים" data-en="Discounts at partner businesses">הנחות בעסקים שותפים</li>
+          <li data-he="גישה לקהילה הפרטית" data-en="Access to the private community">גישה לקהילה הפרטית</li>
+          <li data-he="תוכן בלעדי וכלים מעשיים" data-en="Exclusive content and practical tools">תוכן בלעדי וכלים מעשיים</li>
+          <li data-he="תג חבר רשמי ופרופיל קהילה" data-en="Official member badge and community profile">תג חבר רשמי ופרופיל קהילה</li>
+        </ul>
+        <button class="cta-join" onclick="document.getElementById('signup').scrollIntoView()" data-he="אני רוצה להצטרף" data-en="Join Free">אני רוצה להצטרף</button>
+        <p class="plan-note" data-he="מתחילים בקטן. ממשיכים כי רוצים." data-en="Start small. Keep going because you want to.">מתחילים בקטן. ממשיכים כי רוצים.</p>
+      </div>
+    </div>
+
+    <div class="membership-note reveal">
+      <p data-he="כרגע החברות חינמית לכולם. כל תרומה מסייעת לבניית הקהילה." data-en="Membership is currently free for everyone. Every contribution helps build the community.">כרגע החברות חינמית לכולם. כל תרומה מסייעת לבניית הקהילה.</p>
+      <p data-he="חבילות חברות פרמיום בהמשך הדרך." data-en="Premium membership tiers coming down the road.">חבילות חברות פרמיום בהמשך הדרך.</p>
+    </div>
+
+    <p class="future-label" data-he="חבילות עתידיות" data-en="Future tiers">חבילות עתידיות</p>
+    <div class="plans-future">
+      <div class="plan-future">
+        <div class="plan-future-tag" data-he="בקרוב" data-en="Coming Soon">בקרוב</div>
+        <p class="plan-future-name" data-he="חבר קהילה" data-en="Community Member">חבר קהילה</p>
+        <p class="plan-future-price">₪49</p>
+        <p class="plan-future-period" data-he="לחודש" data-en="per month">לחודש</p>
+        <ul class="plan-future-features">
+          <li data-he="כניסה לכל האירועים" data-en="All weekly events">כניסה לכל האירועים</li>
+          <li data-he="הנחות בעסקים שותפים" data-en="Partner discounts">הנחות בעסקים שותפים</li>
+          <li data-he="גישה לקהילה הפרטית" data-en="Private community">גישה לקהילה הפרטית</li>
+        </ul>
+        <div class="plan-future-btn" data-he="בקרוב" data-en="Coming Soon">בקרוב</div>
+      </div>
+      <div class="plan-future">
+        <div class="plan-future-tag" data-he="בקרוב" data-en="Coming Soon">בקרוב</div>
+        <p class="plan-future-name" data-he="מתנה לאהוב" data-en="Gift a Friend">מתנה לאהוב</p>
+        <p class="plan-future-price">₪149</p>
+        <p class="plan-future-period" data-he="3 חודשים" data-en="3 months">3 חודשים</p>
+        <ul class="plan-future-features">
+          <li data-he="כל הכלול בחברות קהילה" data-en="Everything in Community">כל הכלול בחברות קהילה</li>
+          <li data-he="כרטיס מתנה דיגיטלי" data-en="Digital gift card">כרטיס מתנה דיגיטלי</li>
+          <li data-he="גישה לאירועים מיוחדים" data-en="Special events">גישה לאירועים מיוחדים</li>
+        </ul>
+        <div class="plan-future-btn" data-he="בקרוב" data-en="Coming Soon">בקרוב</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="values-header reveal">
+      <span class="eyebrow" data-he="הערכים שלנו" data-en="Our Values">הערכים שלנו</span>
+      <h2 class="section-title" data-he="מה שמניע את הקהילה" data-en="What drives the community">מה שמניע את הקהילה</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="13" cy="13" r="10" stroke="#7C5CBF" stroke-width="2" fill="none"/>
+            <path d="M13 13 L19 9" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 13 L13 6" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="13" cy="13" r="1.5" fill="#7C5CBF"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="נוכחות" data-en="Presence">נוכחות</h3>
+          <p data-he="להיות כאן, עכשיו, עם האנשים שמולנו. לא בסטוריז, לא בפיד. כאן." data-en="To be here, now, with the people in front of us. Not in stories, not in the feed. Here.">להיות כאן, עכשיו, עם האנשים שמולנו. לא בסטוריז, לא בפיד. כאן.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M13 22 L13 10" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 10 C13 10 9 8 7 4 C10 4 13 6 13 10" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M13 14 C13 14 17 12 20 10 C19 14 16 16 13 14" stroke="#F07B6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M9 22 L17 22" stroke="#F07B6A" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="רצון טוב" data-en="Goodwill">רצון טוב</h3>
+          <p data-he="אנחנו לא שופטים. לא מרביצים. מזמינים, מחבקים ומתקדמים ביחד בקצב של כל אחד." data-en="We do not judge. We do not lecture. We invite, embrace and move forward together at everyone's own pace.">אנחנו לא שופטים. לא מרביצים. מזמינים, מחבקים ומתקדמים ביחד בקצב של כל אחד.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="13" cy="13" r="5" stroke="#F5C842" stroke-width="2" fill="none"/>
+            <path d="M13 3 L13 1" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 25 L13 23" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M3 13 L1 13" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M25 13 L23 13" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M5.9 5.9 L4.5 4.5" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21.5 21.5 L20.1 20.1" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M20.1 5.9 L21.5 4.5" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4.5 21.5 L5.9 20.1" stroke="#F5C842" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="שמחה" data-en="Joy">שמחה</h3>
+          <p data-he="PhoneLess Day הוא לא עונש. הוא גילוי. כל אירוע הוא הוכחה שחיים מחוץ למסך יכולים להיות מצוינים." data-en="PhoneLess Day is not a punishment. It is a discovery. Every event is proof that life outside the screen can be excellent.">PhoneLess Day הוא לא עונש. הוא גילוי. כל אירוע הוא הוכחה שחיים מחוץ למסך יכולים להיות מצוינים.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="9" cy="7" r="3" stroke="#6BAED6" stroke-width="2" fill="none"/>
+            <circle cx="17" cy="7" r="3" stroke="#6BAED6" stroke-width="2" fill="none"/>
+            <path d="M3 22 C3 18.7 5.7 16 9 16" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M17 16 C20.3 16 23 18.7 23 22" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M9 16 C10.2 17 11.5 17.5 13 17.5 C14.5 17.5 15.8 17 17 16" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="קהילה" data-en="Community">קהילה</h3>
+          <p data-he="שינוי לבד הוא קשה. שינוי עם קהילה שמחזיקה אותך הוא אפשרי. אנחנו כאן בשביל זה." data-en="Change alone is hard. Change with a community that holds you is possible. We are here for that.">שינוי לבד הוא קשה. שינוי עם קהילה שמחזיקה אותך הוא אפשרי. אנחנו כאן בשביל זה.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="13" cy="13" r="10" stroke="#F5A97A" stroke-width="2" fill="none"/>
+            <circle cx="13" cy="13" r="6" stroke="#F5A97A" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <circle cx="13" cy="13" r="2.5" fill="#F5A97A"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="כוונה" data-en="Intention">כוונה</h3>
+          <p data-he="לא ניהול זמן. לא פרודוקטיביות. כוונה. לבחור מה ראוי לקשב שלנו ולהגן עליו." data-en="Not time management. Not productivity. Intention. To choose what deserves our attention and protect it.">לא ניהול זמן. לא פרודוקטיביות. כוונה. לבחור מה ראוי לקשב שלנו ולהגן עליו.</p>
+        </div>
+      </div>
+      <div class="value-item reveal">
+        <div class="value-icon">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="5" y="12" width="16" height="11" rx="2" stroke="#7C5CBF" stroke-width="2" fill="none"/>
+            <path d="M9 12 L9 8 C9 5.8 10.8 4 13 4 C15.2 4 17 5.8 17 8" stroke="#7C5CBF" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <circle cx="13" cy="17.5" r="1.5" fill="#7C5CBF"/>
+          </svg>
+        </div>
+        <div>
+          <h3 data-he="חופש" data-en="Freedom">חופש</h3>
+          <p data-he="PhoneLess Day הוא לא שליטה. הוא חופש. החופש לבחור מתי ואיך להשתמש בכלים שלנו, ולא להיות מנוהלים על ידם." data-en="PhoneLess Day is not control. It is freedom. The freedom to choose when and how to use our tools, and not be managed by them.">PhoneLess Day הוא לא שליטה. הוא חופש. החופש לבחור מתי ואיך להשתמש בכלים שלנו, ולא להיות מנוהלים על ידם.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <div class="signup-inner">
+    <div class="signup-icon" aria-hidden="true">
+      <svg width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="26" cy="26" r="24" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" fill="none"/>
+        <circle cx="26" cy="26" r="14" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none"/>
+        <circle cx="26" cy="26" r="5" fill="white" opacity="0.9"/>
+        <path d="M26 6 L26 3" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M26 49 L26 46" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M6 26 L3 26" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M49 26 L46 26" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="eyebrow" data-he="מצטרפים לתנועה" data-en="Join the movement">מצטרפים לתנועה</span>
+    <h2 class="section-title" data-he="שעה אחת. שבוע הבא." data-en="One hour. Next week.">שעה אחת. שבוע הבא.</h2>
+    <p class="signup-sub" data-he="בלי התחייבות. בלי כרטיס אשראי. רק שמך ואימייל, ואנחנו שולחים לך את כל מה שצריך." data-en="No commitment. No credit card. Just your name and email, and we send you everything you need.">בלי התחייבות. בלי כרטיס אשראי. רק שמך ואימייל, ואנחנו שולחים לך את כל מה שצריך.</p>
+    <form class="signup-form" onsubmit="handleSignup(event)">
+      <input type="email" id="emailInput" placeholder="" data-placeholder-he="האימייל שלך" data-placeholder-en="Your email address">
+      <button type="submit" data-he="אני בפנים" data-en="I am in">אני בפנים</button>
+    </form>
+    <div class="signup-trust">
+      <span data-he="✓ ללא ספאם" data-en="✓ No spam">✓ ללא ספאם</span>
+      <span data-he="✓ ביטול בכל עת" data-en="✓ Cancel anytime">✓ ביטול בכל עת</span>
+      <span data-he="✓ קהילה אמיתית" data-en="✓ Real community">✓ קהילה אמיתית</span>
+    </div>
+    <p class="signup-note" data-he="כבר מאות אנשים בפנים. מקום מוגבל בכל עיר." data-en="Hundreds of people already inside. Limited spots per city.">כבר מאות אנשים בפנים. מקום מוגבל בכל עיר.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo">
+        <span class="footer-logo-dot"></span>
+        PhoneLess Day
+      </span>
+      <p class="footer-tagline" data-he="החיים קורים כאן." data-en="Life happens here.">החיים קורים כאן.</p>
+      <p class="footer-url">phonelessday.com</p>
+    </div>
+    <div class="footer-links">
+      <a href="#what" data-he="מה זה" data-en="About">מה זה</a>
+      <a href="#promise" data-he="ההבטחה" data-en="The Promise">ההבטחה</a>
+      <a href="#community" data-he="קהילה" data-en="Community">קהילה</a>
+      <a href="#how" data-he="איך עובד" data-en="How It Works">איך עובד</a>
+      <a href="#science" data-he="המדע" data-en="Science">המדע</a>
+      <a href="#signup" data-he="הצטרפות" data-en="Join">הצטרפות</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-he="© 2025 PhoneLess Day. כל הזכויות שמורות." data-en="© 2025 PhoneLess Day. All rights reserved.">© 2025 PhoneLess Day. כל הזכויות שמורות.</span>
+    <span data-he="בנוי מתוך אמונה שהחיים טובים יותר ללא מסך." data-en="Built from the belief that life is better without the screen.">בנוי מתוך אמונה שהחיים טובים יותר ללא מסך.</span>
+  </div>
+</footer>
+
+<script>
+// ─── REVEAL ON SCROLL ───────────────────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ─── LANGUAGE TOGGLE ─────────────────────────────────────────────────
+let currentLang = 'he';
+
+function toggleLang() {
+  currentLang = currentLang === 'he' ? 'en' : 'he';
+  const html = document.documentElement;
+  html.setAttribute('lang', currentLang);
+  html.setAttribute('dir', currentLang === 'he' ? 'rtl' : 'ltr');
+
+  document.getElementById('langToggle').textContent = currentLang === 'he' ? 'EN' : 'HE';
+
+  document.querySelectorAll('[data-he][data-en]').forEach(el => {
+    const txt = currentLang === 'he' ? el.getAttribute('data-he') : el.getAttribute('data-en');
+    if (txt !== null) el.textContent = txt;
+  });
+
+  // Update input placeholders
+  const input = document.getElementById('emailInput');
+  if (input) {
+    input.placeholder = currentLang === 'he'
+      ? input.getAttribute('data-placeholder-he')
+      : input.getAttribute('data-placeholder-en');
+    input.setAttribute('dir', currentLang === 'he' ? 'rtl' : 'ltr');
+  }
+}
+
+// Init placeholder
+(function() {
+  const input = document.getElementById('emailInput');
+  if (input) input.placeholder = input.getAttribute('data-placeholder-he');
+})();
+
+// ─── SIGNUP HANDLER ───────────────────────────────────────────────────
+function handleSignup(e) {
+  e.preventDefault();
+  const input = document.getElementById('emailInput');
+  if (!input.value || !input.value.includes('@')) return;
+  const btn = e.target.querySelector('button');
+  const origText = btn.textContent;
+  btn.textContent = currentLang === 'he' ? '✓ נרשמת!' : '✓ Joined!';
+  btn.style.background = '#7C5CBF';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.textContent = origText;
+    btn.style.background = '';
+    btn.style.color = '';
+    input.value = '';
+  }, 3000);
+}
+</script>
+</body>
+</html>
